@@ -3,7 +3,7 @@
 // Module-Name: AHB_Manager
 ////////////////////////////////////////////////////////////////////////////////
 
-module AHB_Manager (AHB_interface.DUT_MANAGER AHB_Manager_interface);
+module AHB_Manager (AHB_interface AHB_Manager_interface);
 
 // AHB Manager Module for handling transactions
 
@@ -285,10 +285,11 @@ end
 
 // Update core response signals
 always @(*) begin
-    if (!AHB_Manager_interface.HRESETn) begin
+    if (!AHB_Manager_interface.HRESETn || !AHB_Manager_interface.HREADY) begin
         AHB_Manager_interface.core_rsp_status = 0;
         AHB_Manager_interface.core_rsp_ready = 0;
         AHB_Manager_interface.core_rsp_addr = 0;
+         AHB_Manager_interface.core_rsp_rdata = 0;
     end else begin
         if (AHB_Manager_interface.HREADY && !previous_operation && (previous_trans != 2'b00 && previous_trans != 2'b01)) begin
             AHB_Manager_interface.core_rsp_status = AHB_Manager_interface.HRESP;

@@ -49,12 +49,13 @@ package AHB_Slave_Interconnect_scoreboard_pkg;
                 `uvm_info("SB","==> Entered scoreboard run_phase", UVM_LOW);
                 scoreboard_analysis_fifo.get(scoreboard_sequence_item);
 
-                if ((scoreboard_sequence_item.HRDATA === scoreboard_sequence_item.HRDATA_ref) && (scoreboard_sequence_item.HRDATA0 === scoreboard_sequence_item.HRDATA0_ref) && 
-                (scoreboard_sequence_item.HRDATA1 === scoreboard_sequence_item.HRDATA1_ref) /*&& (scoreboard_sequence_item.slave_rsp_wdata0 === scoreboard_sequence_item.slave_rsp_wdata0_ref) && (scoreboard_sequence_item.slave_rsp_wdata1 === scoreboard_sequence_item.slave_rsp_wdata1_ref)*/ && 
-                (scoreboard_sequence_item.slave_rsp_addr0 === scoreboard_sequence_item.slave_rsp_addr0_ref) && (scoreboard_sequence_item.slave_rsp_addr1 === scoreboard_sequence_item.slave_rsp_addr1_ref)
-                && (scoreboard_sequence_item.HREADY === scoreboard_sequence_item.HREADY_ref) && (scoreboard_sequence_item.HREADYOUT0 === scoreboard_sequence_item.HREADYOUT0_ref)
-                && (scoreboard_sequence_item.HREADYOUT1 === scoreboard_sequence_item.HREADYOUT1_ref)
-                && (scoreboard_sequence_item.HSEL1 === scoreboard_sequence_item.HSEL1_ref) && (scoreboard_sequence_item.slave_rsp_operation0_ref === scoreboard_sequence_item.slave_rsp_operation0_ref) && (scoreboard_sequence_item.slave_rsp_operation1 === scoreboard_sequence_item.slave_rsp_operation1_ref)) begin
+                if ((scoreboard_sequence_item.HRDATA === scoreboard_sequence_item.HRDATA_ref) && (scoreboard_sequence_item.HRDATA0 === scoreboard_sequence_item.HRDATA0_ref) 
+                && (scoreboard_sequence_item.HRDATA1 === scoreboard_sequence_item.HRDATA1_ref) && (scoreboard_sequence_item.slave_rsp_addr0 === scoreboard_sequence_item.slave_rsp_addr0_ref) 
+                && (scoreboard_sequence_item.slave_rsp_addr1 === scoreboard_sequence_item.slave_rsp_addr1_ref) && (scoreboard_sequence_item.HREADY === scoreboard_sequence_item.HREADY_ref) 
+                && (scoreboard_sequence_item.HREADYOUT0 === scoreboard_sequence_item.HREADYOUT0_ref) && (scoreboard_sequence_item.HREADYOUT1 === scoreboard_sequence_item.HREADYOUT1_ref)
+                && (scoreboard_sequence_item.HSEL1 === scoreboard_sequence_item.HSEL1_ref) 
+                && (scoreboard_sequence_item.slave_rsp_operation0_ref === scoreboard_sequence_item.slave_rsp_operation0_ref) 
+                && (scoreboard_sequence_item.slave_rsp_operation1 === scoreboard_sequence_item.slave_rsp_operation1_ref)) begin
                     correct_case++;
                     `uvm_info("run_phase",$sformatf("correct case = %0d , wrong case = %0d , time = %0d",correct_case,wrong_case,$time),UVM_MEDIUM);
                 end else begin

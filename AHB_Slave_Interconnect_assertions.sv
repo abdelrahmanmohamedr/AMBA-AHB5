@@ -82,22 +82,22 @@ endsequence
 
 property read_data_property0;
     @(posedge AHB_Slave_Interconnect_assertions_interface.HCLK) disable iff (!AHB_Slave_Interconnect_assertions_interface.HRESETn)
-    read_data_sequence0 |=> (AHB_Slave_Interconnect_assertions_interface.HRDATA0 == $past(AHB_Slave_Interconnect_assertions_interface.slave_req_rdata0));
+    read_data_sequence0 |-> (AHB_Slave_Interconnect_assertions_interface.HRDATA0 == AHB_Slave_Interconnect_assertions_interface.slave_req_rdata0);
 endproperty
 
 property read_data_property1;
     @(posedge AHB_Slave_Interconnect_assertions_interface.HCLK) disable iff (!AHB_Slave_Interconnect_assertions_interface.HRESETn)
-    read_data_sequence1 |=> (AHB_Slave_Interconnect_assertions_interface.HRDATA1 == $past(AHB_Slave_Interconnect_assertions_interface.slave_req_rdata1));
+    read_data_sequence1 |-> (AHB_Slave_Interconnect_assertions_interface.HRDATA1 == AHB_Slave_Interconnect_assertions_interface.slave_req_rdata1);
 endproperty
 
 property wait_state_property0;
     @(posedge AHB_Slave_Interconnect_assertions_interface.HCLK) disable iff (!AHB_Slave_Interconnect_assertions_interface.HRESETn)
-    wait_state_sequence0 |=> (!AHB_Slave_Interconnect_assertions_interface.HREADYOUT0);
+    wait_state_sequence0 |-> (!AHB_Slave_Interconnect_assertions_interface.HREADYOUT0);
 endproperty
 
 property wait_state_property1;
     @(posedge AHB_Slave_Interconnect_assertions_interface.HCLK) disable iff (!AHB_Slave_Interconnect_assertions_interface.HRESETn)
-    wait_state_sequence1 |=> (!AHB_Slave_Interconnect_assertions_interface.HREADYOUT1);
+    wait_state_sequence1 |-> (!AHB_Slave_Interconnect_assertions_interface.HREADYOUT1);
 endproperty
 
 property slave_response_property0;

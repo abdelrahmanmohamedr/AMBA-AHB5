@@ -30,6 +30,7 @@ package AHB_Manager_sequence_item_pkg;
         // Factory registration
         `uvm_object_utils(AHB_Manager_sequence_item_class);
 
+        logic HCLK;
         rand logic [ADDR_WIDTH-1:0] core_req_addr;
         rand logic [DATA_WIDTH-1:0] core_req_wdata;
         rand logic [DATA_WIDTH-1:0] HRDATA;
@@ -81,13 +82,14 @@ package AHB_Manager_sequence_item_pkg;
 
         // Main constraint: reset is mostly 0, write/read enables mostly 1
         constraint c {
-            HRESETn dist {0:/5 , 1:/95};
+            HRESETn dist {0:/1 , 1:/95};
             core_req_ready dist {0:/5 , 1:/95};
             HRESP dist {0:/95 , 1:/5};
             HREADY dist {0:/5 , 1:/95};
             core_req_size inside {[0:2]};
             core_req_burst dist {1:/25 ,4:/ 20 , 8:/ 20, 16:/ 20};
             core_req_opcode inside {7'b0000011, 7'b0100011, 7'b0100111, 7'b0000111};
+            core_req_opcode dist {7'b0000011:/2, 7'b0100011:/105, 7'b0100111:/105, 7'b0000111:/105};
             core_req_addr inside {'h1000, 'h2000};
         }
         

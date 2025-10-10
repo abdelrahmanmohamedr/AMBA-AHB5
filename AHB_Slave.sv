@@ -34,53 +34,75 @@ module AHB_Slave #(
     output logic slave_rsp_enable
 );
 
-logic error_flag;         // error flag for invalid transfer size
+logic error_flag_frst;         // error flag for invalid transfer size
+logic error_flag_second;         // error flag for invalid transfer size
 
 // Process transactions, handle errors, and update response signals.
 always @(posedge HCLK or negedge HRESETn) begin
     if (!HRESETn) begin
+        error_flag_frst <= 0;
+        error_flag_second <= 0;
+    end else if (error_flag_frst) begin
+        error_flag_frst <= 0;
+        error_flag_second <= 1;
+    end else if ((8 << HSIZE) > DATA_WIDTH) begin
+        error_flag_frst <= 1;
+        error_flag_second <= 0;
+    end else begin
+        error_flag_frst <= 0;
+        error_flag_second <= 0;
+    end
+end
+
+always @(posedge HCLK or negedge HRESETn) begin
+    if (!HRESETn) begin
         // Reset the response outputs to default values.
-        slave_rsp_addr <= '0;
-        slave_rsp_strb <= '0;
-        slave_rsp_operation <= '0;
-        HRDATA <= '0;
-        HRESP <= '0;
-        HREADYOUT <= 1'b1;
-    end else if (HREADY) begin
-        // Check for active transaction or error condition.
-        if ((8 << HSIZE) > DATA_WIDTH) begin    // Check if the transfer size exceeds the data width.
-            if (error_flag) begin
-                HREADYOUT <= 1'b1; // Signal ready after error recovery
-                error_flag <= 0;
-                HRESP <= 1'b0;     // Clear error response
-            end else begin
-                HRESP <= 1'b1;     // Set error response
-                error_flag <= 1;
-                HREADYOUT <= 1'b0; // Not ready due to error
-                HRDATA <= 'b0;
-            end
-        end else begin
-            // Valid transaction: update response signals with current transaction info.
-            HRESP <= 0; // OKAY response
-            if (slave_req_ready) begin
-                HREADYOUT <= 1'b1;
-            end else begin
-                HREADYOUT <= 1'b0;
-            end
-            if (!HWRITE && slave_req_ready) begin
-                HRDATA <= slave_req_rdata;
-            end
-        end
+        slave_rsp_addr = '0;
+        slave_rsp_strb = '0;
+        slave_rsp_operation = '0;
+    end else if (HREADY && !HRESP) begin
         if (HSELx && HTRANS != 2'b00 && HTRANS != 2'b01) begin
-            slave_rsp_addr <= HADDR;
-            slave_rsp_strb <= HWSTRB;
-            slave_rsp_operation <= HWRITE;
-            slave_rsp_enable <= 1'b1;
+            slave_rsp_addr = HADDR;
+            slave_rsp_strb = HWSTRB;
+            slave_rsp_operation = HWRITE;
+            slave_rsp_enable = 1'b1;
         end else begin
-            slave_rsp_enable <= 1'b0;
+            slave_rsp_enable = 1'b0;
         end   
     end else begin
-        slave_rsp_enable <= 1'b0;
+        slave_rsp_enable = 1'b0;
+    end
+end
+
+always @(*) begin
+    if (!HRESETn) begin
+        HRESP = '0;
+        HREADYOUT = 1'b1;
+    end else
+    // Check for active transaction or error condition.
+    if (error_flag_second) begin
+            HREADYOUT = 1'b1; // Signal ready after error recovery
+            HRESP = 1'b1;     // Clear error response
+        end else if (error_flag_frst) begin
+            HRESP = 1'b1;     // Set error response
+            HREADYOUT = 1'b0; // Not ready due to error
+            HRDATA = 'b0;
+    end else begin
+        // Valid transaction: update response signals with current transaction info.
+        HRESP = 0; // OKAY response
+        if (slave_req_ready) begin
+            HREADYOUT = 1'b1;
+        end else begin
+            HREADYOUT = 1'b0;
+        end
+    end
+end
+
+always @(*) begin
+    if (!HRESETn || !HREADY) begin
+        HRDATA = 0;
+    end else if (!HWRITE && slave_req_ready && HREADY) begin
+        HRDATA = slave_req_rdata;
     end
 end
 

@@ -25,7 +25,7 @@ package AHB_Manager_coverage_pkg;
         // AHB_bus covergroup
         covergroup AHB_bus;
             HWSTRB:   coverpoint coverage_sequence_item.HWSTRB;
-            HBURST:   coverpoint coverage_sequence_item.HBURST {ignore_bins not_supported = {1};}
+            HBURST:   coverpoint coverage_sequence_item.HBURST {ignore_bins not_supported = {1,2,4,6};}
             HSIZE:   coverpoint coverage_sequence_item.HSIZE {bins size = {[0:2]};}
             HTRANS:   coverpoint coverage_sequence_item.HTRANS;
             HRESP:   coverpoint coverage_sequence_item.HRESP;

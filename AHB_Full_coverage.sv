@@ -27,7 +27,7 @@ package AHB_FULL_coverage_pkg;
             core_rsp_status:   coverpoint coverage_sequence_item.core_rsp_status;
             core_rsp_ready:   coverpoint coverage_sequence_item.core_rsp_ready;
             core_req_strb:   coverpoint coverage_sequence_item.core_req_strb;
-            core_req_size:   coverpoint coverage_sequence_item.core_req_size;
+            core_req_size:   coverpoint coverage_sequence_item.core_req_size {ignore_bins out_of_range = {4,5,6,7};}
             core_req_ready:   coverpoint coverage_sequence_item.core_req_ready;
         endgroup
 

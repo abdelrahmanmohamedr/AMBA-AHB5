@@ -49,19 +49,25 @@ package AHB_Manager_scoreboard_pkg;
                 `uvm_info("SB","==> Entered scoreboard run_phase", UVM_LOW);
                 scoreboard_analysis_fifo.get(scoreboard_sequence_item);
 
-                if ((scoreboard_sequence_item.core_rsp_addr === scoreboard_sequence_item.core_rsp_addr_ref) && (scoreboard_sequence_item.HADDR === scoreboard_sequence_item.HADDR_ref) && 
-                (scoreboard_sequence_item.core_rsp_rdata === scoreboard_sequence_item.core_rsp_rdata_ref) && (scoreboard_sequence_item.HWDATA === scoreboard_sequence_item.HWDATA_ref) && (scoreboard_sequence_item.HWSTRB === scoreboard_sequence_item.HWSTRB_ref) &&
-                (scoreboard_sequence_item.HBURST === scoreboard_sequence_item.HBURST_ref) &&(scoreboard_sequence_item.HSIZE === scoreboard_sequence_item.HSIZE_ref)
-                &&(scoreboard_sequence_item.HTRANS === scoreboard_sequence_item.HTRANS_ref) && (scoreboard_sequence_item.core_rsp_status === scoreboard_sequence_item.core_rsp_status_ref) && (scoreboard_sequence_item.core_rsp_ready === scoreboard_sequence_item.core_rsp_ready_ref)
-                &&(scoreboard_sequence_item.HWRITE === scoreboard_sequence_item.HWRITE_ref)) begin                    
+                if ((scoreboard_sequence_item.core_rsp_addr === scoreboard_sequence_item.core_rsp_addr_ref) && (scoreboard_sequence_item.HADDR === scoreboard_sequence_item.HADDR_ref) 
+                && (scoreboard_sequence_item.core_rsp_rdata === scoreboard_sequence_item.core_rsp_rdata_ref) && (scoreboard_sequence_item.HWDATA === scoreboard_sequence_item.HWDATA_ref) 
+                && (scoreboard_sequence_item.HWSTRB === scoreboard_sequence_item.HWSTRB_ref) && (scoreboard_sequence_item.HBURST === scoreboard_sequence_item.HBURST_ref) 
+                && (scoreboard_sequence_item.HSIZE === scoreboard_sequence_item.HSIZE_ref) && (scoreboard_sequence_item.HTRANS === scoreboard_sequence_item.HTRANS_ref) 
+                && (scoreboard_sequence_item.core_rsp_status === scoreboard_sequence_item.core_rsp_status_ref) 
+                && (scoreboard_sequence_item.core_rsp_ready === scoreboard_sequence_item.core_rsp_ready_ref) && (scoreboard_sequence_item.HWRITE === scoreboard_sequence_item.HWRITE_ref)) begin                    
                     correct_case++;
                     `uvm_info("run_phase",$sformatf("correct case = %0d , wrong case = %0d , time = %0d",correct_case,wrong_case,$time),UVM_MEDIUM);
                 end else begin
                     wrong_case++;
-                    `uvm_error("run_phase",$sformatf("correct case = %0d , wrong case = %0d , time = %0d , %0s , core_rsp_addr_ref = %0h , HADDR_ref = %0h ,core_rsp_rdata_ref = %0h ,HWDATA_ref = %0h ,HWSTRB_ref = %0b ,HBURST_ref = %0b
+                    `uvm_error("run_phase",$sformatf("correct case = %0d , wrong case = %0d , time = %0d , %0s , core_rsp_addr = %0h , HADDR = %0h ,core_rsp_rdata = %0h ,HWDATA = %0h ,HWSTRB = %0b ,HBURST = %0b
+                    ,HSIZE = %0b, HTRANS = %0b, core_rsp_status = %0b, core_rsp_ready = %0b,
+                    HWRITE = %0b, core_rsp_addr_ref = %0h , HADDR_ref = %0h ,core_rsp_rdata_ref = %0h ,HWDATA_ref = %0h ,HWSTRB_ref = %0b ,HBURST_ref = %0b
                     ,HSIZE_ref = %0b, HTRANS_ref = %0b, core_rsp_status_ref = %0b, core_rsp_ready_ref = %0b,
                     HWRITE_ref = %0b",
-                    correct_case,wrong_case,$time,scoreboard_sequence_item.convert2string(), scoreboard_sequence_item.core_rsp_addr_ref,scoreboard_sequence_item.HADDR_ref,scoreboard_sequence_item.core_rsp_rdata_ref,
+                    correct_case,wrong_case,$time,scoreboard_sequence_item.convert2string(), scoreboard_sequence_item.core_rsp_addr,scoreboard_sequence_item.HADDR,scoreboard_sequence_item.core_rsp_rdata,
+                    scoreboard_sequence_item.HWDATA,scoreboard_sequence_item.HWSTRB,scoreboard_sequence_item.HBURST,
+                    scoreboard_sequence_item.HSIZE,scoreboard_sequence_item.HTRANS,
+                    scoreboard_sequence_item.core_rsp_status,scoreboard_sequence_item.core_rsp_ready,scoreboard_sequence_item.HWRITE, scoreboard_sequence_item.core_rsp_addr_ref,scoreboard_sequence_item.HADDR_ref,scoreboard_sequence_item.core_rsp_rdata_ref,
                     scoreboard_sequence_item.HWDATA_ref,scoreboard_sequence_item.HWSTRB_ref,scoreboard_sequence_item.HBURST_ref,
                     scoreboard_sequence_item.HSIZE_ref,scoreboard_sequence_item.HTRANS_ref,
                     scoreboard_sequence_item.core_rsp_status_ref,scoreboard_sequence_item.core_rsp_ready_ref,scoreboard_sequence_item.HWRITE_ref));

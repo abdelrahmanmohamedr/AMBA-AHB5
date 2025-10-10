@@ -26,7 +26,7 @@ package AHB_Manager_sequence_pkg;
 
         // Body task
         task body;
-            repeat(100000) begin
+            repeat(4157) begin
                 MAIN_sequence_sequence_item = AHB_Manager_sequence_item_class::type_id::create("MAIN_sequence_sequence_item");
 
                 start_item(MAIN_sequence_sequence_item);

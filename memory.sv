@@ -24,6 +24,9 @@ module memory # (
     // Declare memory storage as an array of 8-bit elements.
     logic [7:0] mem [BASE_ADDR:(BASE_ADDR+MEM_SIZE)-1];
 
+    logic wr_en;
+    logic rd_en;
+
     // Write operation: On a positive clock edge, if write_en is asserted,
     // update each byte of the target word according to the write strobe.
     always @(posedge clk or negedge rst_n) begin
@@ -32,15 +35,15 @@ module memory # (
             for (int i = BASE_ADDR; i < BASE_ADDR+MEM_SIZE; i++) begin
                 mem[i] <= 8'b0;
             end
-            ready <= 1'b0;
+            wr_en <= 1'b0;
         end else if (write_en) begin
                 // Write each active byte based on the strobe signal.
                 for (int i = 0; i < STRB_WIDTH; i++) begin
                     mem[addr+i] <= wdata[i*8 +: 8];
                 end
-                ready <= 1'b1;  // Indicate write completion.
+                wr_en <= 1'b1;  // Indicate write completion.
             end else begin
-            ready <= 1'b0;  // No write operation; ready remains low.
+            wr_en <= 1'b0;  // No write operation; ready remains low.
         end
     end
 
@@ -50,16 +53,21 @@ module memory # (
         if (!rst_n) begin
             // Reset: Clear the read data.
             rdata <= 32'b0;
+            rd_en <= 1'b0;
         end else if (read_en) begin
             // Concatenate memory bytes (little-endian order).
             rdata <= {mem[addr+3],
                       mem[addr+2],
                       mem[addr+1],
                       mem[addr]};
-            ready <= 1'b1;  // Signal that read data is valid.
+            rd_en <= 1'b1;  // Signal that read data is valid.
         end else begin
-            ready <= 1'b0;  // No read operation; ready remains low.
+            rd_en <= 1'b0;  // No read operation; ready remains low.
         end
     end
+
+    assign ready = wr_en || rd_en;
+
+
     
 endmodule

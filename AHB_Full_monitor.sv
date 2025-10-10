@@ -79,9 +79,13 @@ package AHB_FULL_monitor_pkg;
                 monitor_sequence_item.core_rsp_status_ref = monitor_interface.core_rsp_status_ref;
                 monitor_sequence_item.core_rsp_ready = monitor_interface.core_rsp_ready;
                 monitor_sequence_item.core_rsp_ready_ref = monitor_interface.core_rsp_ready_ref;
+                monitor_sequence_item.HRESP = monitor_interface.HRESP;
+                monitor_sequence_item.HRESP_ref = monitor_interface.HRESP_ref;
+                // #0;
                 
                 // Write sequence item to analysis port
                 monitor_analysis_port.write(monitor_sequence_item);
+                // #0;
             end
         endtask //run_phase  
         

@@ -95,7 +95,8 @@ package AHB_Slave_Interconnect_sequence_item_pkg;
 
         // Convert object to string for reporting/debug
         function string convert2string();
-            return $sformatf("%s HADDR = 0h%0h, HWDATA = 0b%0h, slave_req_rdata0 = 0h%0h, slave_req_rdata1 = 0h%0h, HWSTRB = 0b%0b, HBURST = 0b%0b, HSIZE = 0b%0b, HTRANS = 0b%0b, slave_req_ready0 = 0b%0h, slave_req_ready1 = 0b%0h, HRESETn = 0b%0b, 
+            return $sformatf("%s HADDR = 0h%0h, HWDATA = 0b%0h, slave_req_rdata0 = 0h%0h, slave_req_rdata1 = 0h%0h, \
+            HWSTRB = 0b%0b, HBURST = 0b%0b, HSIZE = 0b%0b, HTRANS = 0b%0b, slave_req_ready0 = 0b%0h, slave_req_ready1 = 0b%0h, HRESETn = 0b%0b, 
             , HWRITE = 0b%0b"
             ,super.convert2string(),HADDR, HWDATA, slave_req_rdata0, slave_req_rdata1, HWSTRB, HBURST, HSIZE, HTRANS, slave_req_ready0, slave_req_ready1, HRESETn, HWRITE);
         endfunction //convert2string function

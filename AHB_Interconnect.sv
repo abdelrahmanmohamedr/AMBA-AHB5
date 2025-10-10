@@ -5,7 +5,7 @@
 
 // AHB Interconnect module: decodes the address to select the target slave,
 // then multiplexes the response signals back to the AHB Manager.
-module AHB_Interconnect (AHB_interface.DUT_INTERCONNECT AHB_Interconnect_interface);
+module AHB_Interconnect (AHB_interface AHB_Interconnect_interface);
 
 parameter DATA_WIDTH = 32;
 parameter ADDR_WIDTH = 32;

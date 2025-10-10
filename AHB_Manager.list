@@ -1,5 +1,6 @@
 AHB_Manager_sequence_item.sv
 AHB_Manager_sequence.sv
+Dumped_sequence_pkg.sv
 AHB_Manager_sequencer.sv
 AHB_Manager_scoreboard.sv
 AHB_Manager_coverage.sv

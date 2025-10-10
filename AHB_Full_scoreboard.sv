@@ -48,23 +48,33 @@ package AHB_FULL_scoreboard_pkg;
             forever begin
                 `uvm_info("SB","==> Entered scoreboard run_phase", UVM_LOW);
                 scoreboard_analysis_fifo.get(scoreboard_sequence_item);
+                // #0;
 
-                if ((scoreboard_sequence_item.core_rsp_addr === scoreboard_sequence_item.core_rsp_addr_ref) && (scoreboard_sequence_item.slave_rsp_addr0 === scoreboard_sequence_item.slave_rsp_addr0_ref) && 
-                (scoreboard_sequence_item.core_rsp_rdata === scoreboard_sequence_item.core_rsp_rdata_ref) && (scoreboard_sequence_item.slave_rsp_wdata0 === scoreboard_sequence_item.slave_rsp_wdata0_ref) && (scoreboard_sequence_item.slave_rsp_strb0 === scoreboard_sequence_item.slave_rsp_strb0_ref) &&
-                (scoreboard_sequence_item.slave_rsp_operation0 === scoreboard_sequence_item.slave_rsp_operation0_ref) && (scoreboard_sequence_item.slave_rsp_operation1 === scoreboard_sequence_item.slave_rsp_operation1_ref)
-                && (scoreboard_sequence_item.slave_rsp_addr1 === scoreboard_sequence_item.slave_rsp_addr1_ref) && (scoreboard_sequence_item.slave_rsp_wdata1 === scoreboard_sequence_item.slave_rsp_wdata1_ref)
-                && (scoreboard_sequence_item.core_rsp_status === scoreboard_sequence_item.core_rsp_status_ref) && (scoreboard_sequence_item.core_rsp_ready === scoreboard_sequence_item.core_rsp_ready_ref) && (scoreboard_sequence_item.slave_rsp_strb1 === scoreboard_sequence_item.slave_rsp_strb1_ref)) begin                    
+                if ((scoreboard_sequence_item.core_rsp_addr === scoreboard_sequence_item.core_rsp_addr_ref) 
+                && (scoreboard_sequence_item.slave_rsp_addr0 === scoreboard_sequence_item.slave_rsp_addr0_ref) 
+                && (scoreboard_sequence_item.core_rsp_rdata === scoreboard_sequence_item.core_rsp_rdata_ref) 
+                && (scoreboard_sequence_item.slave_rsp_wdata0 === scoreboard_sequence_item.slave_rsp_wdata0_ref) 
+                && (scoreboard_sequence_item.slave_rsp_strb0 === scoreboard_sequence_item.slave_rsp_strb0_ref) 
+                && (scoreboard_sequence_item.slave_rsp_operation0 === scoreboard_sequence_item.slave_rsp_operation0_ref) 
+                && (scoreboard_sequence_item.slave_rsp_operation1 === scoreboard_sequence_item.slave_rsp_operation1_ref)
+                && (scoreboard_sequence_item.slave_rsp_addr1 === scoreboard_sequence_item.slave_rsp_addr1_ref) 
+                && (scoreboard_sequence_item.slave_rsp_wdata1 === scoreboard_sequence_item.slave_rsp_wdata1_ref)
+                && (scoreboard_sequence_item.core_rsp_status === scoreboard_sequence_item.core_rsp_status_ref) 
+                && (scoreboard_sequence_item.core_rsp_ready === scoreboard_sequence_item.core_rsp_ready_ref) 
+                && (scoreboard_sequence_item.HRESP === scoreboard_sequence_item.HRESP_ref) 
+                && (scoreboard_sequence_item.slave_rsp_strb1 === scoreboard_sequence_item.slave_rsp_strb1_ref)) begin                    
                     correct_case++;
+                    `uvm_info("run_phase",scoreboard_sequence_item.convert2string(),UVM_NONE);
                     `uvm_info("run_phase",$sformatf("correct case = %0d , wrong case = %0d , time = %0d",correct_case,wrong_case,$time),UVM_MEDIUM);
                 end else begin
                     wrong_case++;
                     `uvm_error("run_phase",$sformatf("correct case = %0d , wrong case = %0d , time = %0d , %0s , core_rsp_addr_ref = %0h , slave_rsp_addr0_ref = %0h ,core_rsp_rdata_ref = %0h ,slave_rsp_wdata0_ref = %0h ,slave_rsp_strb0_ref = %0b ,slave_rsp_operation0_ref = %0b
                     ,slave_rsp_operation1_ref = %0b, slave_rsp_addr1_ref = %0b, slave_rsp_wdata1_ref = %0b, core_rsp_status_ref = %0b, core_rsp_ready_ref = %0b,
-                    , slave_rsp_strb1_ref = %0b",
+                    , slave_rsp_strb1_ref = %0b, HRESP_ref = %0b",
                     correct_case,wrong_case,$time,scoreboard_sequence_item.convert2string(), scoreboard_sequence_item.core_rsp_addr_ref,scoreboard_sequence_item.slave_rsp_addr0_ref,scoreboard_sequence_item.core_rsp_rdata_ref,
                     scoreboard_sequence_item.slave_rsp_wdata0_ref,scoreboard_sequence_item.slave_rsp_strb0_ref,scoreboard_sequence_item.slave_rsp_operation0_ref,scoreboard_sequence_item.slave_rsp_operation1_ref,
                     scoreboard_sequence_item.slave_rsp_addr1_ref,scoreboard_sequence_item.slave_rsp_wdata1_ref,
-                    scoreboard_sequence_item.core_rsp_status_ref,scoreboard_sequence_item.core_rsp_ready_ref ,scoreboard_sequence_item.slave_rsp_strb1_ref));
+                    scoreboard_sequence_item.core_rsp_status_ref,scoreboard_sequence_item.core_rsp_ready_ref ,scoreboard_sequence_item.slave_rsp_strb1_ref, scoreboard_sequence_item.HRESP_ref));
                 end
             end
             

@@ -30,6 +30,7 @@ package AHB_FULL_sequence_item_pkg;
         // Factory registration
         `uvm_object_utils(AHB_FULL_sequence_item_class);
 
+        logic HCLK;
         rand logic [ADDR_WIDTH-1:0] core_req_addr;
         rand logic [DATA_WIDTH-1:0] core_req_wdata;
         rand logic [STRB_WIDTH-1:0] core_req_strb;
@@ -37,10 +38,6 @@ package AHB_FULL_sequence_item_pkg;
         rand logic [4:0] core_req_burst;
         rand logic [2:0] core_req_size;
         rand logic core_req_ready;
-        rand logic [DATA_WIDTH-1:0] slave_req_rdata0;
-        rand logic [DATA_WIDTH-1:0] slave_req_rdata1;
-        rand logic slave_req_ready0;
-        rand logic slave_req_ready1;
         rand logic HRESETn;
 
         logic [ADDR_WIDTH-1:0] core_rsp_addr;
@@ -55,6 +52,11 @@ package AHB_FULL_sequence_item_pkg;
         logic [DATA_WIDTH-1:0] slave_rsp_wdata1;
         logic [STRB_WIDTH-1:0] slave_rsp_strb1;
         logic slave_rsp_operation1;
+        logic [DATA_WIDTH-1:0] slave_req_rdata0;
+        logic [DATA_WIDTH-1:0] slave_req_rdata1;
+        logic slave_req_ready0;
+        logic slave_req_ready1;
+        logic HRESP;
 
         logic [ADDR_WIDTH-1:0] core_rsp_addr_ref;
         logic [DATA_WIDTH-1:0] core_rsp_rdata_ref;
@@ -68,6 +70,7 @@ package AHB_FULL_sequence_item_pkg;
         logic [DATA_WIDTH-1:0] slave_rsp_wdata1_ref;
         logic [STRB_WIDTH-1:0] slave_rsp_strb1_ref;
         logic slave_rsp_operation1_ref;
+        logic HRESP_ref;
 
         // Constructor
         function new(string name = "AHB_FULL_sequence_item_class");
@@ -83,11 +86,9 @@ package AHB_FULL_sequence_item_pkg;
 
         // Main constraint: reset is mostly 0, write/read enables mostly 1
         constraint c {
-            HRESETn dist {0:/5 , 1:/95};
+            HRESETn dist {0:/10 , 1:/95};
             core_req_ready dist {0:/5 , 1:/95};
-            slave_req_ready0 dist {0:/5 , 1:/95};
-            slave_req_ready1 dist {0:/5 , 1:/95};
-            core_req_size dist {0:/30 ,1:/ 30 , 2:/ 30 , 3:/ 10 , 4:/ 10 , 5:/ 10 , 6:/ 10};
+            core_req_size dist {0:/30 ,1:/ 30 , 2:/ 30 , 3:/ 10};
             core_req_burst dist {1:/25 ,4:/ 20 , 8:/ 20, 16:/ 20};
             core_req_opcode inside {7'b0000011, 7'b0100011, 7'b0100111, 7'b0000111};
             core_req_addr inside {'h1000, 'h2000};
