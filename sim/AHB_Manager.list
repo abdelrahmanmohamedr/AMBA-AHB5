@@ -1,0 +1,15 @@
+../tb/manager/AHB_Manager_sequence_item.sv
+../tb/manager/AHB_Manager_sequence.sv
+../tb/manager/AHB_Manager_sequencer.sv
+../tb/manager/AHB_Manager_scoreboard.sv
+../tb/manager/AHB_Manager_coverage.sv
+../tb/manager/AHB_Manager_monitor.sv
+../tb/manager/AHB_Manager_driver.sv
+../tb/manager/AHB_Manager_agent.sv
+../tb/manager/AHB_Manager_enviroment.sv
+../tb/manager/AHB_Manager_test.sv
+../tb/common/AHB_interface.sv
+../rtl/AHB_Manager.sv
+../tb/reference/AHB_Manager_golden_reference.sv
+../tb/manager/AHB_Manager_assertions.sv
+../tb/manager/AHB_Manager_top.sv

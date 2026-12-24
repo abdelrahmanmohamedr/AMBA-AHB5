@@ -1,0 +1,27 @@
+# ModelSim / Questa
+work/
+transcript
+*.wlf
+*.ucdb
+*.log
+vlcov/
+mti_lib/
+*.mpf.bak
+
+# VCS / Synopsys
+simv*
+csrc/
+ucli.key
+vc_hdrs.h
+*.vdb
+
+# General EDA / editors
+*.vcd
+*.bak
+*.bak-*
+*.jou
+Xcelium.d/
+inzvm/
+*.elf
+*.map
+*.o
